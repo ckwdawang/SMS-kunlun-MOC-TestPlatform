@@ -138,8 +138,8 @@ kunlun/
 ├── tools_rpms/                  # DUT 侧离线依赖(fio / iperf3 / i2c-tools / fct-env)
 ├── docs/                        # 现场作业 SOP 与截图
 ├── 各类说明文档/                # 打包部署 / KK 搭建 / 修复记录等专题文档
-├── MOC资料文档/                 # FCT 维修操作手册(MOC1.5 / MOC2.0)
-├── 20261029交付TX/              # 交付包(pyc 包 / SOP / 手册 / MD5)
+├── MOC资料文档/                 # FCT 维修操作手册(不入库, 走 Release 附件)
+├── 20261029交付TX/              # 客户交付包(不上传)
 │
 ├── logs/                        # 运行时报告(不入库, 按版本分目录)
 └── data/                        # SN 绑定与物料记录(不入库, 含产线真实 SN)
@@ -349,8 +349,7 @@ Suite 会联动 env 文件：`v1.5 → env/j43.yaml`、`v2.0 → env/dev.yaml`�
 | `docs/MOC1.5_MOC2.0_现场测试SOP_v1.0.md` | 现场测试 SOP（FCT + KK 全流程） |
 | `各类说明文档/PACKAGE_DEPLOY_SPEC.md` | 离线打包与目标机部署 |
 | `各类说明文档/KK_TEST_SET.md` | Kingkong 框架搭建与联调 |
-| `MOC资料文档/*.docx` | MOC1.5 / MOC2.0 FCT 维修操作手册 |
-| `20261029交付TX/` | 交付包（pyc 包、SOP、手册、MD5 校验） |
+| [Releases](../../releases) 附件 | MOC1.5 / MOC2.0 FCT 维修操作手册、手册模板、FCT 计划标记表、厂商技术手册、金刚培训资料（二进制文档不入库，统一随 Release 发布） |
 
 ---
 
