@@ -1,0 +1,213 @@
+# FCT 测试环境 RPM 清单
+# 维护说明: 新增工具时在此添加，download_rpms.py 自动下载
+# 更新日期: 2026-09-23（基于 aliyun CentOS 7.9.2009 镜像实际可用版本）
+
+mirror:
+  base_url: "https://mirrors.aliyun.com/centos/7.9.2009/os/x86_64/Packages"
+  fallback_url: "http://vault.centos.org/7.9.2009/os/x86_64/Packages"
+  timeout: 30
+
+# RPM 包清单（按 DUT 测试需求）
+packages:
+  # === MOC 2.0 + MOC 1.5 共用 ===
+  - name: ipmitool
+    version: "1.8.18"
+    release: "9.el7_7"
+    arch: x86_64
+    description: "BMC/FRU/SEL/SDR 操作"
+    required_by: ["MOC2.0", "MOC1.5"]
+
+  - name: pciutils
+    version: "3.5.1"
+    release: "3.el7"
+    arch: x86_64
+    description: "lspci 命令"
+    required_by: ["MOC2.0", "MOC1.5"]
+
+  - name: iperf3
+    version: "3.1.7"
+    release: "2.el7"
+    arch: x86_64
+    description: "网络带宽测试"
+    required_by: ["MOC2.0", "MOC1.5"]
+
+  # === MOC 2.0 专属 ===
+  - name: dmidecode
+    version: "3.2"
+    release: "5.el7"
+    arch: x86_64
+    description: "CPU/内存规格信息"
+    required_by: ["MOC2.0"]
+
+  - name: lsscsi
+    version: "0.27"
+    release: "6.el7"
+    arch: x86_64
+    description: "SCSI/ATA 设备枚举"
+    required_by: ["MOC2.0"]
+
+  - name: smartmontools
+    version: "7.0"
+    release: "2.el7"
+    arch: x86_64
+    description: "SSD SMART 属性读取"
+    required_by: ["MOC2.0"]
+
+  - name: fio
+    version: "3.7"
+    release: "2.el7"
+    arch: x86_64
+    description: "磁盘 I/O 性能测试"
+    required_by: ["MOC2.0"]
+
+  - name: usbutils
+    version: "007"
+    release: "5.el7"
+    arch: x86_64
+    description: "lsusb 命令"
+    required_by: ["MOC2.0"]
+
+  - name: net-tools
+    version: "2.0"
+    release: "0.25.20131004git.el7"
+    arch: x86_64
+    description: "ifconfig 命令"
+    required_by: ["MOC2.0"]
+
+  - name: i2c-tools
+    version: "3.1.0"
+    release: "13.el7"
+    arch: x86_64
+    description: "i2cdetect/i2cset/i2cget 命令"
+    required_by: ["MOC2.0", "MOC1.5"]
+
+  # === 用户补充包（本地提供，不从镜像下载） ===
+  - name: libi2c-devel
+    version: "4.3"
+    release: "1.alnx4"
+    arch: x86_64
+    local: true
+    description: "AliOS libi2c 用户态库(用户提供的 RPM)"
+    required_by: ["MOC1.5"]
+
+  # === 依赖库 ===
+  - name: openssl-libs
+    version: "1.0.2k"
+    release: "19.el7"
+    arch: x86_64
+    description: "OpenSSL 运行库"
+    required_by: ["dependency"]
+
+  - name: ncurses-libs
+    version: "5.9"
+    release: "14.20130511.el7_4"
+    arch: x86_64
+    description: "终端库"
+    required_by: ["dependency"]
+
+  - name: libpciaccess
+    version: "0.14"
+    release: "1.el7"
+    arch: x86_64
+    description: "PCI 访问库"
+    required_by: ["dependency"]
+
+  # === ipmitool 运行依赖 ===
+  - name: OpenIPMI-modalias
+    version: "2.0.27"
+    release: "1.el7"
+    arch: x86_64
+    description: "ipmitool 依赖(modalias 存根包)"
+    required_by: ["dependency"]
+
+  - name: OpenIPMI
+    version: "2.0.27"
+    release: "1.el7"
+    arch: x86_64
+    description: "IPMI 用户态工具集(modalias 依赖)"
+    required_by: ["dependency"]
+
+  - name: OpenIPMI-libs
+    version: "2.0.27"
+    release: "1.el7"
+    arch: x86_64
+    description: "OpenIPMI 运行库"
+    required_by: ["dependency"]
+
+  # === fio 运行依赖 (libpmem/libibverbs/librados/librbd/librdmacm) ===
+  - name: libpmem
+    version: "1.5.1"
+    release: "2.1.el7"
+    arch: x86_64
+    description: "fio 依赖: PMEM 运行库"
+    required_by: ["dependency"]
+
+  - name: libpmemblk
+    version: "1.5.1"
+    release: "2.1.el7"
+    arch: x86_64
+    description: "fio 依赖: PMEM 块运行库"
+    required_by: ["dependency"]
+
+  - name: ndctl-libs
+    version: "65"
+    release: "5.el7"
+    arch: x86_64
+    description: "fio 依赖: libpmemblk 需要 libndctl"
+    required_by: ["dependency"]
+
+  - name: daxctl-libs
+    version: "65"
+    release: "5.el7"
+    arch: x86_64
+    description: "fio 依赖: libpmemblk 需要 libdaxctl"
+    required_by: ["dependency"]
+
+  - name: libibverbs
+    version: "22.4"
+    release: "5.el7"
+    arch: x86_64
+    description: "fio 依赖: InfiniBand verbs 库"
+    required_by: ["dependency"]
+
+  - name: librdmacm
+    version: "22.4"
+    release: "5.el7"
+    arch: x86_64
+    description: "fio 依赖: RDMA 连接管理库"
+    required_by: ["dependency"]
+
+  - name: rdma-core
+    version: "22.4"
+    release: "5.el7"
+    arch: x86_64
+    description: "fio 依赖: libibverbs/librdmacm 包依赖"
+    required_by: ["dependency"]
+
+  - name: librados2
+    version: "10.2.5"
+    release: "4.el7"
+    arch: x86_64
+    description: "fio 依赖: Ceph RADOS 库"
+    required_by: ["dependency"]
+
+  - name: librbd1
+    version: "10.2.5"
+    release: "4.el7"
+    arch: x86_64
+    description: "fio 依赖: Ceph RBD 库"
+    required_by: ["dependency"]
+
+  - name: boost-iostreams
+    version: "1.53.0"
+    release: "28.el7"
+    arch: x86_64
+    description: "fio 依赖: librados2/librbd1 需要 boost_iostreams"
+    required_by: ["dependency"]
+
+  - name: boost-random
+    version: "1.53.0"
+    release: "28.el7"
+    arch: x86_64
+    description: "fio 依赖: librados2/librbd1 需要 boost_random"
+    required_by: ["dependency"]

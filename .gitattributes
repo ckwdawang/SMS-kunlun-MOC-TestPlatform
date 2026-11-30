@@ -1,0 +1,11 @@
+# 统一换行: 源码与脚本用 LF, 避免在 Linux/DUT 上执行报错
+*.py text eol=lf
+*.sh text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.rpm binary
+*.gz binary
+*.zip binary
+*.docx binary
+*.xlsx binary

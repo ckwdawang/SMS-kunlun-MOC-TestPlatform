@@ -1,0 +1,47 @@
+# ===== 运行产物 / 日志(不入库) =====
+logs/
+Log/__pycache__/
+*.log
+replay_pid*.log
+fail_items.txt
+
+# ===== 运行时数据(SN 绑定 / 物料记录, 含产线真实 SN) =====
+data/
+
+# ===== Python 缓存与虚拟环境 =====
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ===== IDE / 本地工具 =====
+.idea/
+.vscode/
+.workbuddy/
+_upload_backup_*/
+
+# ===== 本地备份与临时文件 =====
+*.bak
+*.bak-*
+*.tmp
+
+# ===== 二进制文档: 不入库, 统一走 GitHub Release 附件 =====
+*.docx
+*.xlsx
+*.xls
+*.pptx
+*.pdf
+MOC资料文档/
+
+# ===== 交付包: 不上传(含源码快照与客户交付资料) =====
+20261029交付TX/
+
+# ===== 打包产物(按需本地生成) =====
+dist/
+build/
+
+# ===== 系统文件 =====
+Thumbs.db
+.DS_Store
+desktop.ini
